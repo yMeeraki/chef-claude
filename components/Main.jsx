@@ -1,4 +1,6 @@
 export default function Main() {
+  const ingredients = ["Chicken", "Oregano", "Tomatoes"];
+
   return (
     <main>
       <form>
@@ -9,6 +11,13 @@ export default function Main() {
         />
         <button>Add ingredient</button>
       </form>
+      <section>
+        <ul>
+          {ingredients.map((ingredient) => (
+            <li key={ingredient}>{ingredient}</li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
