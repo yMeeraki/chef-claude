@@ -3,17 +3,14 @@ import { useState } from "react";
 export default function Main() {
   const [ingredients, setIngredients] = useState([]);
 
-  function handleFormSubmit(event) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+  function addIngredient(formData) {
     const newIngredient = formData.get("ingredient");
-
     setIngredients((prevIngredients) => [...prevIngredients, newIngredient]);
   }
 
   return (
     <main>
-      <form onSubmit={handleFormSubmit}>
+      <form action={addIngredient}>
         <input
           type="text"
           placeholder="e.g. oregano"
