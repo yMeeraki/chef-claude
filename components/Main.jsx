@@ -1,8 +1,13 @@
 import { useState } from "react";
 
 export default function Main() {
-  
-  const [ingredients, setIngredients] = useState(["Flour", "Sugar", "Eggs", "Milk", "Butter"]);
+  const [ingredients, setIngredients] = useState([
+    "Flour",
+    "Sugar",
+    "Eggs",
+    "Milk",
+    "Butter",
+  ]);
 
   function addIngredient(formData) {
     const newIngredient = formData.get("ingredient");
@@ -29,6 +34,13 @@ export default function Main() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="generate_recipe_section">
+        <div className="leading_content">
+          <h3>Ready for a recipe?</h3>
+          <p>Generate a recipe from your list of ingredients.</p>
+        </div>
+        <button className="get_recipe-btn">Get a recipe</button>
       </section>
     </main>
   );
