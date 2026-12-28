@@ -1,7 +1,8 @@
 import { useState } from "react";
 
 export default function Main() {
-  const [ingredients, setIngredients] = useState([]);
+  
+  const [ingredients, setIngredients] = useState(["Flour", "Sugar", "Eggs", "Milk", "Butter"]);
 
   function addIngredient(formData) {
     const newIngredient = formData.get("ingredient");
@@ -20,9 +21,12 @@ export default function Main() {
         <button>Add ingredient</button>
       </form>
       <section>
+        <h2>{ingredients.length > 0 ? "Ingredients on hand:" : ""}</h2>
         <ul>
           {ingredients.map((ingredient) => (
-            <li key={ingredient}>{ingredient}</li>
+            <li key={ingredient} className="list-item">
+              <p>{ingredient}</p>
+            </li>
           ))}
         </ul>
       </section>
