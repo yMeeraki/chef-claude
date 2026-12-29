@@ -98,9 +98,16 @@ h2 {
   color: #6b7280;
 }
 
-.list-item {
+li {
   color: #475467;
   line-height: 1.56rem;
+  margin: 2rem 0;
+}
+
+.suggested-recipe-container {
+  font-size: 1rem;
+  line-height: 1.56rem;
+  color: #475467;
 }
 
 button {
