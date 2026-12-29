@@ -19,21 +19,19 @@ export default function Main() {
         />
         <button>Add ingredient</button>
       </form>
-      <section>
-        {ingredients.length > 0 && (
-          <>
-            <h2>Ingredients on hand:</h2>
-            <ul>
-              {ingredients.map((ingredient, index) => (
-                <li key={`${ingredient}-${index}`} className="list-item">
-                  <p>{ingredient}</p>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        {ingredients.length > 3 && (
-          <>
+
+      {ingredients.length > 0 && (
+        <section>
+          <h2>Ingredients on hand:</h2>
+          <ul>
+            {ingredients.map((ingredient, index) => (
+              <li key={`${ingredient}-${index}`} className="list-item">
+                <p>{ingredient}</p>
+              </li>
+            ))}
+          </ul>
+
+          {ingredients.length > 3 && (
             <div className="generate_recipe_section">
               <div className="leading_content">
                 <h3>Ready for a recipe?</h3>
@@ -41,9 +39,9 @@ export default function Main() {
               </div>
               <button className="get_recipe-btn">Get a recipe</button>
             </div>
-          </>
-        )}
-      </section>
+          )}
+        </section>
+      )}
     </main>
   );
 }
