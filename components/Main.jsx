@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ClaudeRecipe from "./ClaudeRecipe";
+import IngredientsList from "./IngredientsList";
 
 export default function Main() {
   const [ingredients, setIngredients] = useState([
@@ -32,28 +33,7 @@ export default function Main() {
       </form>
 
       {ingredients.length > 0 && (
-        <section>
-          <h2>Ingredients on hand:</h2>
-          <ul>
-            {ingredients.map((ingredient, index) => (
-              <li key={`${ingredient}-${index}`} className="list-item">
-                <p>{ingredient}</p>
-              </li>
-            ))}
-          </ul>
-
-          {ingredients.length > 3 && (
-            <div className="generate_recipe_section">
-              <div className="leading_content">
-                <h3>Ready for a recipe?</h3>
-                <p>Generate a recipe from your list of ingredients.</p>
-              </div>
-              <button className="get_recipe-btn" onClick={showRecipe}>
-                Get a recipe
-              </button>
-            </div>
-          )}
-        </section>
+        <IngredientsList ingredients={ingredients} seeRecipe={showRecipe}/>
       )}
 
       {recipeShown === true && <ClaudeRecipe />}
