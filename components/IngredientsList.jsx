@@ -10,7 +10,7 @@ export default function IngredientsList({ ingredients, seeRecipe }) {
         ))}
       </ul>
 
-      {ingredients.length > 3 && ==(
+      {ingredients.length > 3 && (
         <div className="generate_recipe_section">
           <div className="leading_content">
             <h3>Ready for a recipe?</h3>
