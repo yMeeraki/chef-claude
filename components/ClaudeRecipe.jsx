@@ -1,7 +1,8 @@
-export default function ClaudeRecipe() {
+export default function ClaudeRecipe({ recipe }) {
   return (
     <section>
-      <h2>Chef Claude Recommends:</h2>
+      {recipe}
+      {/* <h2>Chef Claude Recommends:</h2>
       <article className="suggested-recipe-container" aria-live="polite">
         <p>
           Based on the ingredients you have available, I would recommend making
@@ -57,7 +58,7 @@ export default function ClaudeRecipe() {
             cheese if desired.
           </li>
         </ol>
-      </article>
+      </article> */}
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import ClaudeRecipe from "./ClaudeRecipe";
 import IngredientsList from "./IngredientsList";
+import { getRecipeFromMistral } from "./../ai";
 
 export default function Main() {
   const [ingredients, setIngredients] = useState([
@@ -9,15 +10,16 @@ export default function Main() {
     "ground beef",
     "tomato paste",
   ]);
-  const [recipeShown, setRecipeShown] = useState(false);
+  const [recipeShown, setRecipeShown] = useState("");
 
   function addIngredient(formData) {
     const newIngredient = formData.get("ingredient");
     setIngredients((prevIngredients) => [...prevIngredients, newIngredient]);
   }
 
-  function showRecipe() {
-    setRecipeShown((prevRecipeShown) => !prevRecipeShown);
+  async function getRecipe() {
+    const recipeMarkdown = await getRecipeFromMistral(ingredients);
+    setRecipe(recipeMarkdown);
   }
 
   return (
@@ -33,7 +35,7 @@ export default function Main() {
       </form>
 
       {ingredients.length > 0 && (
-        <IngredientsList ingredients={ingredients} seeRecipe={showRecipe}/>
+        <IngredientsList ingredients={ingredients} getRecipe={getRecipe} />
       )}
 
       {recipeShown === true && <ClaudeRecipe />}

@@ -1,4 +1,4 @@
-export default function IngredientsList({ ingredients, seeRecipe }) {
+export default function IngredientsList({ ingredients, getRecipe }) {
   return (
     <section>
       <h2>Ingredients on hand:</h2>
@@ -16,7 +16,7 @@ export default function IngredientsList({ ingredients, seeRecipe }) {
             <h3>Ready for a recipe?</h3>
             <p>Generate a recipe from your list of ingredients.</p>
           </div>
-          <button className="get_recipe-btn" onClick={seeRecipe}>
+          <button className="get_recipe-btn" onClick={getRecipe}>
             Get a recipe
           </button>
         </div>
